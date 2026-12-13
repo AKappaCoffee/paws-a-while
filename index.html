@@ -265,27 +265,21 @@
     .contact-lines strong { font-family: 'Lora', serif; font-size: 1.2rem; font-weight: 600; }
     .contact-lines a:hover strong { text-decoration: underline; }
 
-    .form-title {
-      font-family: 'Lora', serif; font-size: 1.6rem; font-weight: 600;
-      margin: 0 0 1.5rem; padding-bottom: .8rem; border-bottom: 1px solid rgba(255,255,255,.28);
-    }
-    .field { margin-bottom: 1.2rem; }
-    .field label { display: block; font-size: .82rem; color: var(--wine-pale); margin-bottom: .35rem; }
-    .field input, .field select, .field textarea {
-      width: 100%; background: transparent; color: #fff;
-      border: 0; border-bottom: 1px solid rgba(255,255,255,.45); border-radius: 0;
-      padding: .55rem 0; font: inherit; font-size: 1rem;
-    }
-    .field select option { color: var(--ink); }
-    .field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: #fff; }
-    .field textarea { resize: vertical; min-height: 76px; }
-    .form-actions { display: flex; flex-wrap: wrap; gap: 1.5rem; margin-top: 1.6rem; }
-    .contact .action { color: #fff; border-color: #fff; }
-    .contact .action:hover { color: var(--wine-light); border-color: var(--wine-light); }
-    .form-note { font-size: .82rem; color: var(--wine-pale); margin-top: 1rem; }
-    .form-status { min-height: 1.4rem; margin-top: .6rem; font-size: .9rem; font-weight: 600; }
-    .form-status.err { color: #FFD9D4; }
-    .form-status.ok { color: var(--wine-light); }
+    .hours-sheet { margin-top: 2rem; max-width: 46ch; }
+    .hours-sheet h3 { font-family: 'Lora', serif; font-size: 1.05rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--wine-pale); margin: 0 0 .55rem; }
+    .hours-sheet ul { list-style: none; border-top: 1px solid rgba(255,255,255,.28); }
+    .hours-sheet li { display: flex; justify-content: space-between; gap: 1.5rem; padding: .6rem 0; border-bottom: 1px solid rgba(255,255,255,.2); font-size: .98rem; }
+    .hours-sheet .day { font-weight: 700; color: #fff; }
+    .hours-sheet .time { color: var(--wine-light); text-align: right; }
+
+    .booking-block { border: 1px solid rgba(255,255,255,.24); background: rgba(0,0,0,.14); padding: clamp(1.5rem, 3vw, 2.25rem); }
+    .booking-block h3 { font-family: 'Lora', serif; font-size: clamp(1.5rem, 2.6vw, 1.9rem); line-height: 1.15; margin: 0 0 1.3rem; }
+    .phone-button { display: flex; align-items: center; justify-content: center; min-height: 76px; padding: 1rem 1.5rem; background: var(--paper); color: var(--ink); text-decoration: none; font-weight: 700; font-size: clamp(1.5rem, 4vw, 2.2rem); line-height: 1.1; border-radius: 999px; transition: background .2s ease, transform .2s ease; }
+    .phone-button:hover { background: #fff; }
+    .phone-button:active { transform: translateY(1px); }
+    .booking-note { margin-top: 1rem; font-size: .9rem; color: var(--wine-pale); }
+    .booking-email { margin-top: .7rem; font-size: .9rem; color: var(--wine-light); }
+    .booking-email a { color: #fff; text-decoration: underline; text-underline-offset: 2px; }
 
     footer { background: var(--ink); color: #A89F99; padding: 2rem 0; font-size: .85rem; }
     footer .page-wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .5rem 1.5rem; }
@@ -300,8 +294,18 @@
       .contact-lines a { flex-direction: column; align-items: flex-start; gap: .2rem; }
     }
     @media (max-width: 520px) {
-      .hero-actions, .form-actions { flex-direction: column; align-items: flex-start; gap: 1rem; }
-      .hero-actions .action, .form-actions .action { width: auto; }
+      .hero-actions { flex-direction: column; align-items: flex-start; gap: 1rem; }
+      .hero-actions .action { width: auto; }
+      .wordmark-main { font-size: 1.4rem; }
+      .wordmark-sub { font-size: .6rem; letter-spacing: .05em; }
+      .hours-sheet li { flex-direction: column; gap: .15rem; }
+      .hours-sheet .time { text-align: left; }
+    }
+    @media (max-width: 340px) {
+      .paw-btn { width: 40px; height: 40px; }
+      .paw-btn svg { width: 24px; height: 24px; }
+      .wordmark-main { font-size: 1.25rem; }
+      .wordmark-sub { font-size: .52rem; letter-spacing: .04em; }
     }
     @media (max-width: 700px) {
       .hero, .services, .about, .contact { padding-bottom: 24rem; }
@@ -474,52 +478,29 @@
     <section class="contact" id="book">
       <div class="page-wrap contact-grid">
         <div class="contact-info">
-          <p class="eyebrow">Book</p>
-          <h2>Ready for a salon day?</h2>
-          <p>South Burlington pet grooming by appointment. Call Irene directly or send a quick message with your pet's breed and preferred day.</p>
-          <div class="contact-lines">
-            <a href="tel:+12893393688"><span>Call or text Irene</span><strong>(289) 339-3688</strong></a>
-            <a href="mailto:ifedak@cogeco.ca"><span>Email</span><strong>ifedak@cogeco.ca</strong></a>
+          <p class="eyebrow">Hours &amp; booking</p>
+          <h2>When to bring us in.</h2>
+          <p>Every visit is one-on-one, by appointment, so your pet gets my full attention. I'm available weekday afternoons, Wednesday mornings, and weekends. Just give me a call and we'll find a time that suits you and your pet — I like to keep it personal.</p>
+          <div class="hours-sheet">
+            <h3>Hours</h3>
+            <ul>
+              <li><span class="day">Monday</span><span class="time">Afternoons, by appointment</span></li>
+              <li><span class="day">Tuesday</span><span class="time">Afternoons, by appointment</span></li>
+              <li><span class="day">Wednesday</span><span class="time">Mornings and afternoons, by appointment</span></li>
+              <li><span class="day">Thursday</span><span class="time">Afternoons, by appointment</span></li>
+              <li><span class="day">Friday</span><span class="time">Afternoons, by appointment</span></li>
+              <li><span class="day">Saturday</span><span class="time">By appointment</span></li>
+              <li><span class="day">Sunday</span><span class="time">By appointment</span></li>
+            </ul>
           </div>
         </div>
 
-        <form id="request-form" class="request-form" novalidate>
-          <p class="form-title">Request an appointment</p>
-          <div class="field">
-            <label for="r-name">Your name</label>
-            <input type="text" id="r-name" name="name" placeholder="Your name" autocomplete="name" required>
-          </div>
-          <div class="field">
-            <label for="r-phone">Phone number</label>
-            <input type="tel" id="r-phone" name="phone" placeholder="(555) 000-0000" autocomplete="tel" required>
-          </div>
-          <div class="field">
-            <label for="r-pet">Pet's name &amp; breed</label>
-            <input type="text" id="r-pet" name="pet" placeholder="e.g. Biscuit, Labradoodle" required>
-          </div>
-          <div class="field">
-            <label for="r-service">Service needed</label>
-            <select id="r-service" name="service" required>
-              <option value="">Choose a service</option>
-              <option>Full Groom &amp; Styling</option>
-              <option>Medicated / Flea Bath</option>
-              <option>Nails &amp; Paws</option>
-              <option>Teeth &amp; Massage</option>
-              <option>Ears &amp; Finishing</option>
-              <option>Gland Care (on request)</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="r-note">Preferred day or anything else</label>
-            <textarea id="r-note" name="note" rows="3" placeholder="Preferred day, coat condition, behaviour…"></textarea>
-          </div>
-          <div class="form-actions">
-            <button class="action" type="submit">Text the request <span aria-hidden="true">&rarr;</span></button>
-            <button class="action" type="button" id="email-btn">Email instead <span aria-hidden="true">&rarr;</span></button>
-          </div>
-          <p class="form-note">Either button opens your text or email app with the request already written out — just hit send.</p>
-          <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
-        </form>
+        <div class="booking-block">
+          <h3>Call Irene to book your appointment</h3>
+          <a class="phone-button" href="tel:+12893393688">(289) 339-3688</a>
+          <p class="booking-note">Appointment only — we don't accept walk-ins.</p>
+          <p class="booking-email">Prefer email? <a href="mailto:ifedak@cogeco.ca">ifedak@cogeco.ca</a></p>
+        </div>
       </div>
     </section>
   </main>
@@ -536,7 +517,7 @@
     <div class="preview-dialog" role="dialog" aria-modal="true" aria-labelledby="preview-title" aria-describedby="preview-text">
       <p class="preview-kicker">Sample / Demo</p>
       <h2 id="preview-title">This is a preview</h2>
-      <p id="preview-text">This is a draft of your Paws a While site for you to look over. The wording, prices and service list are samples and can all be changed before it goes live. The text and email buttons open a message with the booking request already written out &mdash; nothing is sent automatically. Please have a read and tell me what you'd like adjusted.</p>
+      <p id="preview-text">This is a draft of your Paws a While site for you to look over. The wording and service list can all be changed before it goes live. You can reach Irene by phone or email, and she'll find a time that works for you and your pet. Please have a read and tell me what you'd like adjusted.</p>
       <button class="action" id="preview-close" type="button">Got it &mdash; continue to the site</button>
     </div>
   </div>
@@ -678,63 +659,6 @@
         }, { passive: true });
       })();
 
-      var form = document.getElementById('request-form');
-      if (!form) return;
-      var status = document.getElementById('form-status');
-      var required = ['r-name', 'r-phone', 'r-pet', 'r-service'];
-
-      function validate() {
-        var bad = null;
-        required.forEach(function (id) {
-          var el = document.getElementById(id);
-          var empty = !el || !el.value.trim();
-          if (el) el.setAttribute('aria-invalid', empty ? 'true' : 'false');
-          if (empty && !bad) bad = el;
-        });
-        if (bad) {
-          status.textContent = 'Please fill in your name, phone, pet and service.';
-          status.className = 'form-status err';
-          bad.focus();
-          return false;
-        }
-        return true;
-      }
-
-      function requestBody() {
-        var v = function (id) { return document.getElementById(id).value.trim(); };
-        return [
-          'Hi Irene - appointment request from Paws a While:',
-          '',
-          'Name: ' + v('r-name'),
-          'Phone: ' + v('r-phone'),
-          'Pet: ' + v('r-pet'),
-          'Service: ' + v('r-service'),
-          'Preferred day / notes: ' + (v('r-note') || 'not specified')
-        ].join('\n');
-      }
-
-      function send(kind) {
-        if (!validate()) return;
-        var body = requestBody();
-        if (kind === 'email') {
-          var pet = document.getElementById('r-pet').value.trim();
-          var subject = 'Appointment request - ' + pet + ' - Paws a While';
-          window.location.href = 'mailto:ifedak@cogeco.ca?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
-          status.textContent = 'Your email app is opening with the request ready to send.';
-        } else {
-          window.location.href = 'sms:+12893393688?body=' + encodeURIComponent(body);
-          status.textContent = 'Your text app is opening with the request ready to send.';
-        }
-        status.className = 'form-status ok';
-      }
-
-      form.addEventListener('submit', function (e) {
-        e.preventDefault();
-        send('sms');
-      });
-
-      var emailBtn = document.getElementById('email-btn');
-      if (emailBtn) emailBtn.addEventListener('click', function () { send('email'); });
     })();
   </script>
 </body>
