@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Paws a While | All Breed Pet Grooming, South Burlington</title>
+  <meta name="description" content="Paws a While — all breed pet grooming in South Burlington. One-on-one professional grooming, no cages. Complete pampering from head to tail. Call Irene at (289) 339-3688.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Lora:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #FAF4EA;
+      --paper-2: #F3E6D3;
+      --ink: #1D1A19;
+      --muted: #615B55;
+      --blue: #0D59A7;
+      --blue-dk: #09417B;
+      --wine: #A84A70;
+      --wine-pale: #FFE6EE;
+      --wine-light: #FFF0F5;
+      --pink: #E85D88;
+      --rule: rgba(29,26,25,.16);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: var(--paper);
+      color: var(--ink);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3, blockquote p { font-family: 'Lora', Georgia, serif; font-weight: 600; }
+    a { color: inherit; }
+    :focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+    .page-wrap { max-width: 1180px; margin: 0 auto; padding: 0 1.5rem; }
+
+    /* ---------- masthead ---------- */
+    .masthead {
+      position: sticky; top: 0; z-index: 20;
+      background: var(--paper);
+      border-bottom: 1px solid var(--rule);
+    }
+    .header-inner {
+      min-height: 74px;
+      display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 1rem;
+    }
+    .wordmark { justify-self: center; text-align: center; text-decoration: none; display: flex; flex-direction: column; line-height: 1.15; }
+    .wordmark-main { font-family: 'Lora', serif; font-style: italic; font-size: 1.6rem; font-weight: 700; }
+    .wordmark-sub { font-size: .72rem; letter-spacing: .08em; color: var(--muted); margin-top: .15rem; }
+    .paw-btn {
+      position: fixed; z-index: 60;
+      left: max(1.5rem, calc((100vw - 1180px) / 2 + 1.5rem)); top: 15px;
+      width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center;
+      background: none; border: 0; padding: 0; cursor: pointer; color: var(--blue);
+    }
+    .paw-btn svg { width: 28px; height: 28px; fill: currentColor; }
+    .paw-btn .pad, .paw-btn .toe { transform-origin: center; }
+    .paw-btn.is-open { color: var(--pink); }
+    .paw-btn.is-open .toe:nth-of-type(1) { animation: toe-tap .42s ease both; }
+    .paw-btn.is-open .toe:nth-of-type(2) { animation: toe-tap .42s ease .06s both; }
+    .paw-btn.is-open .toe:nth-of-type(3) { animation: toe-tap .42s ease .12s both; }
+    .paw-btn.is-open .toe:nth-of-type(4) { animation: toe-tap .42s ease .18s both; }
+    .paw-btn.is-open .pad { animation: pad-press .42s ease both; }
+    .paw-btn.pulse svg { animation: paw-wiggle .38s ease; }
+    @keyframes toe-tap {
+      0%, 100% { transform: translateY(0); }
+      45% { transform: translateY(-3px) scale(1.08); }
+    }
+    @keyframes pad-press {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(.91) translateY(1px); }
+    }
+    @keyframes paw-wiggle {
+      0%, 100% { transform: rotate(0); }
+      35% { transform: rotate(-12deg) scale(1.08); }
+      70% { transform: rotate(8deg); }
+    }
+    .scrim {
+      position: fixed; inset: 0; z-index: 45;
+      background: rgba(20,18,17,.62);
+      opacity: 0; visibility: hidden;
+      transition: opacity .3s ease, visibility 0s .3s;
+    }
+    .scrim.open { opacity: 1; visibility: visible; transition: opacity .3s ease; }
+    .drawer {
+      position: fixed; top: 0; left: 0; bottom: 0; z-index: 50;
+      width: min(340px, 86vw); background: var(--paper);
+      border-right: 1px solid var(--rule);
+      padding: 1.5rem 1.5rem 2rem;
+      display: flex; flex-direction: column;
+      transform: translateX(-100%); visibility: hidden;
+      transition: transform .34s cubic-bezier(.22,.7,.24,1), visibility 0s .34s;
+      overflow-y: auto;
+    }
+    .drawer.open { transform: translateX(0); visibility: visible; transition: transform .34s cubic-bezier(.22,.7,.24,1); }
+    .drawer-head { display: flex; align-items: baseline; justify-content: flex-end; margin-bottom: 1.6rem; }
+    .drawer-head span { font-family: 'Lora', serif; font-style: italic; font-size: 1.2rem; color: var(--blue); }
+    .drawer-close {
+      font: inherit; font-size: .85rem; font-weight: 700; color: var(--muted);
+      background: none; border: 0; border-bottom: 1px solid var(--rule);
+      padding: 0 0 2px; cursor: pointer;
+    }
+    .drawer-close:hover { color: var(--blue); border-color: var(--blue); }
+    .drawer a {
+      text-decoration: none; font-family: 'Lora', serif; font-size: 1.55rem;
+      padding: .85rem 0; border-bottom: 1px solid var(--rule);
+    }
+    .drawer a:hover { color: var(--blue); }
+    .drawer-foot { margin-top: auto; padding-top: 2rem; font-size: .82rem; color: var(--muted); }
+    body.menu-open { overflow: hidden; }
+
+    /* ---------- shared editorial bits ---------- */
+    .eyebrow {
+      font-family: 'Lora', serif; font-style: italic; font-size: 1rem;
+      color: var(--blue); margin-bottom: .9rem;
+    }
+    .action {
+      display: inline-flex; align-items: baseline; gap: .4rem;
+      font: inherit; font-weight: 700; font-size: .95rem;
+      color: var(--blue); text-decoration: none;
+      background: none; border: 0; border-bottom: 2px solid var(--blue);
+      padding: 0 0 .2rem; cursor: pointer;
+    }
+    .action:hover { color: var(--blue-dk); border-color: var(--blue-dk); }
+    .action.quiet { color: var(--ink); border-color: var(--rule); }
+    .action.quiet:hover { color: var(--blue); border-color: var(--blue); }
+
+    /* ---------- hero ---------- */
+    .hero { position: relative; overflow: hidden; padding: 4.5rem 0 4rem; }
+    .hero-grid {
+      position: relative; z-index: 1;
+      display: grid; grid-template-columns: 1.05fr .95fr;
+      gap: clamp(2rem, 5vw, 5rem); align-items: center;
+    }
+    .hero h1 {
+      font-size: clamp(3rem, 6vw, 5rem); font-style: italic;
+      line-height: .98; letter-spacing: -.02em; margin: 0 0 .35rem;
+    }
+    .hero-sub { font-family: 'Lora', serif; font-size: 1.35rem; color: var(--blue); margin: 0 0 1.4rem; }
+    .lede { font-size: 1.1rem; color: var(--muted); max-width: 46ch; line-height: 1.75; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 1.5rem; margin-top: 2rem; }
+    .hero-meta {
+      margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid var(--rule);
+      font-size: .85rem; color: var(--muted);
+    }
+
+    .neon-sign {
+      font-family: 'Great Vibes', cursive; font-size: clamp(2.2rem, 4vw, 3.2rem);
+      color: #FFF7FA; text-align: center; margin: 0 0 1.3rem;
+      text-shadow: 0 0 4px #fff, 0 0 10px var(--pink), 0 0 20px var(--pink), 0 0 38px #D6336C;
+      animation: neon-flicker 7s infinite;
+    }
+    @keyframes neon-flicker {
+      0%, 8%, 10%, 16%, 18%, 45%, 47%, 49%, 69%, 71%, 100% {
+        color: #FFF7FA;
+        text-shadow: 0 0 4px #fff, 0 0 10px var(--pink), 0 0 20px var(--pink), 0 0 38px #D6336C, 0 0 60px rgba(232,93,136,.65);
+      }
+      9%, 11%, 17%, 46%, 48%, 70% { color: #3A2E33; text-shadow: 0 0 0 rgba(0,0,0,0); }
+      12% { color: #C98AA6; text-shadow: 0 0 6px rgba(232,93,136,.35), 0 0 14px rgba(214,51,108,.2); }
+    }
+    .hero-photo { margin: 0; }
+    .hero-photo img {
+      display: block; width: 100%; height: auto;
+      border: 1px solid var(--rule);
+    }
+    .hero-photo figcaption {
+      font-size: .85rem; color: var(--muted); margin-top: .6rem; text-align: center;
+    }
+
+    /* ---------- services ---------- */
+    .services { position: relative; overflow: hidden; padding: 4.5rem 0; border-top: 1px solid var(--rule); }
+    .services-grid {
+      position: relative; z-index: 1;
+      display: grid; grid-template-columns: minmax(220px, .75fr) minmax(0, 1.5fr);
+      gap: clamp(2rem, 5vw, 5rem);
+    }
+    .section-intro h2 { font-size: clamp(1.8rem, 3vw, 2.4rem); line-height: 1.1; margin-bottom: 1rem; }
+    .section-intro p { color: var(--muted); max-width: 40ch; font-size: .98rem; }
+    .service-list { list-style: none; border-top: 1px solid var(--rule); }
+    .service-list li {
+      display: grid; grid-template-columns: minmax(150px, .55fr) 1fr; gap: 1.5rem;
+      padding: 1.4rem 0; border-bottom: 1px solid var(--rule);
+    }
+    .service-list h3 { font-size: 1.25rem; line-height: 1.25; margin: 0; }
+    .service-list h3::before {
+      content: attr(data-n); display: block; font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: .72rem; color: var(--blue); font-weight: 700; margin-bottom: .3rem;
+    }
+    .service-list p { color: var(--muted); font-size: .96rem; margin: 0; max-width: 60ch; }
+
+    /* ---------- gallery ---------- */
+    .gallery { padding: 4.5rem 0; border-top: 1px solid var(--rule); }
+    .gallery .section-intro { margin-bottom: 2rem; }
+    .gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; }
+    .gallery-grid figure { margin: 0; }
+    .gallery-grid img {
+      display: block; width: 100%; height: 100%; aspect-ratio: 3 / 4; object-fit: cover;
+      border: 1px solid var(--rule);
+      cursor: zoom-in;
+    }
+
+    /* ---------- lightbox ---------- */
+    .lightbox {
+      position: fixed; inset: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: center;
+      background: rgba(24, 18, 16, .95);
+    }
+    .lightbox[hidden] { display: none; }
+    .lb-figure { margin: 0; max-width: 92vw; text-align: center; }
+    .lb-figure img {
+      display: block; margin: 0 auto;
+      max-width: 92vw; max-height: 76vh; width: auto; height: auto;
+      border: 1px solid rgba(255, 255, 255, .25);
+    }
+    .lb-figure figcaption {
+      margin-top: .8rem; color: #fff; font-size: .95rem; line-height: 1.4;
+    }
+    .lb-count {
+      position: absolute; top: 1rem; left: 50%; transform: translateX(-50%);
+      color: rgba(255, 255, 255, .85); font-size: .9rem; letter-spacing: .05em;
+    }
+    .lb-close, .lb-nav {
+      position: absolute; z-index: 1;
+      width: 44px; height: 44px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      background: rgba(255, 255, 255, .14); color: #fff;
+      border: 1px solid rgba(255, 255, 255, .35);
+      font-size: 1.6rem; line-height: 1; cursor: pointer;
+    }
+    .lb-close { top: .8rem; right: .8rem; }
+    .lb-nav { top: 50%; transform: translateY(-50%); }
+    .lb-prev { left: .6rem; }
+    .lb-next { right: .6rem; }
+
+    /* ---------- about ---------- */
+    .about { position: relative; overflow: hidden; background: var(--paper-2); border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); padding: 4.5rem 0; }
+    .about-grid { position: relative; z-index: 1; display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 5vw, 5rem); }
+    .about .pull-quote { position: relative; z-index: 1; }
+    .about h2 { font-size: clamp(2rem, 4vw, 3rem); line-height: 1.06; margin: 0; }
+    .about-copy p { color: var(--muted); max-width: 52ch; }
+    .perks { list-style: none; margin-top: 1.7rem; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: .6rem 1.5rem; }
+    .perks li { font-size: .92rem; border-top: 1px solid var(--rule); padding-top: .5rem; }
+    .pull-quote {
+      margin: 3.2rem 0 0; padding-left: 1.5rem; border-left: 3px solid var(--blue);
+      max-width: 780px;
+    }
+    .pull-quote p { font-size: clamp(1.25rem, 2.5vw, 1.7rem); line-height: 1.35; font-style: italic; margin-bottom: .7rem; }
+    .pull-quote cite { font-style: normal; font-size: .85rem; color: var(--blue); font-weight: 700; }
+
+    /* ---------- contact ---------- */
+    .contact { position: relative; overflow: hidden; background: var(--wine); color: #fff; padding: 4.5rem 0; }
+    .contact-grid { position: relative; z-index: 1; display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 5vw, 5rem); align-items: start; }
+    .contact .eyebrow { color: var(--wine-pale); }
+    .contact h2 { font-size: clamp(2rem, 4vw, 2.8rem); line-height: 1.1; margin-bottom: 1rem; }
+    .contact-info > p { color: var(--wine-light); max-width: 42ch; }
+    .contact-lines { margin-top: 2.2rem; border-top: 1px solid rgba(255,255,255,.28); }
+    .contact-lines a {
+      display: flex; align-items: baseline; justify-content: space-between; gap: 1rem;
+      padding: 1rem 0; border-bottom: 1px solid rgba(255,255,255,.28); text-decoration: none;
+    }
+    .contact-lines span { font-size: .82rem; letter-spacing: .06em; color: var(--wine-pale); }
+    .contact-lines strong { font-family: 'Lora', serif; font-size: 1.2rem; font-weight: 600; }
+    .contact-lines a:hover strong { text-decoration: underline; }
+
+    .form-title {
+      font-family: 'Lora', serif; font-size: 1.6rem; font-weight: 600;
+      margin: 0 0 1.5rem; padding-bottom: .8rem; border-bottom: 1px solid rgba(255,255,255,.28);
+    }
+    .field { margin-bottom: 1.2rem; }
+    .field label { display: block; font-size: .82rem; color: var(--wine-pale); margin-bottom: .35rem; }
+    .field input, .field select, .field textarea {
+      width: 100%; background: transparent; color: #fff;
+      border: 0; border-bottom: 1px solid rgba(255,255,255,.45); border-radius: 0;
+      padding: .55rem 0; font: inherit; font-size: 1rem;
+    }
+    .field select option { color: var(--ink); }
+    .field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: #fff; }
+    .field textarea { resize: vertical; min-height: 76px; }
+    .form-actions { display: flex; flex-wrap: wrap; gap: 1.5rem; margin-top: 1.6rem; }
+    .contact .action { color: #fff; border-color: #fff; }
+    .contact .action:hover { color: var(--wine-light); border-color: var(--wine-light); }
+    .form-note { font-size: .82rem; color: var(--wine-pale); margin-top: 1rem; }
+    .form-status { min-height: 1.4rem; margin-top: .6rem; font-size: .9rem; font-weight: 600; }
+    .form-status.err { color: #FFD9D4; }
+    .form-status.ok { color: var(--wine-light); }
+
+    footer { background: var(--ink); color: #A89F99; padding: 2rem 0; font-size: .85rem; }
+    footer .page-wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .5rem 1.5rem; }
+    footer strong { color: #fff; }
+    footer a { color: #DCE9F8; }
+
+    @media (max-width: 850px) {
+      .hero-grid, .services-grid, .about-grid, .contact-grid { grid-template-columns: 1fr; }
+      .hero h1 { font-size: clamp(2.9rem, 11vw, 4.2rem); }
+      .service-list li { grid-template-columns: 1fr; gap: .25rem; }
+      .perks { grid-template-columns: 1fr; }
+      .contact-lines a { flex-direction: column; align-items: flex-start; gap: .2rem; }
+    }
+    @media (max-width: 520px) {
+      .hero-actions, .form-actions { flex-direction: column; align-items: flex-start; gap: 1rem; }
+      .hero-actions .action, .form-actions .action { width: auto; }
+    }
+    @media (max-width: 700px) {
+      .hero, .services, .about, .contact { padding-bottom: 24rem; }
+      .content-with-rail, .hero .content-with-rail, .services .content-with-rail { padding-right: 1.5rem; }
+    }
+    .preview-overlay {
+      position: fixed; inset: 0; z-index: 80;
+      background: rgba(20,18,17,.6);
+      display: grid; place-items: center; padding: 1.5rem;
+    }
+    .preview-overlay[hidden] { display: none; }
+    .preview-dialog {
+      width: min(520px, 100%); max-height: 85vh; overflow-y: auto;
+      background: var(--paper); border: 1px solid var(--rule);
+      border-top: 3px solid var(--blue); padding: 2rem;
+    }
+    .preview-kicker { font-family: 'Lora', serif; font-style: italic; color: var(--blue); margin-bottom: .7rem; }
+    .preview-dialog h2 { font-size: 1.9rem; margin-bottom: 1rem; }
+    .preview-dialog p { color: var(--muted); font-size: .98rem; }
+    .preview-dialog .action { margin-top: 1.4rem; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .neon-sign { animation: none; }
+      .paw-btn .toe, .paw-btn .pad, .paw-btn.pulse svg { animation: none !important; }
+      .drawer, .scrim { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <button class="paw-btn" id="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-list">
+    <svg viewBox="0 0 32 32" aria-hidden="true">
+      <ellipse class="toe" cx="7" cy="11" rx="3.3" ry="4.3"/>
+      <ellipse class="toe" cx="13" cy="6.5" rx="3.3" ry="4.4"/>
+      <ellipse class="toe" cx="20" cy="6.5" rx="3.3" ry="4.4"/>
+      <ellipse class="toe" cx="26" cy="11" rx="3.3" ry="4.3"/>
+      <path class="pad" d="M16 13c5 0 8.6 3.6 8.6 7.8 0 3.3-2.6 5.6-5.8 5.6-1.6 0-2.3-.7-3.8-.7s-2.2.7-3.8.7c-3.2 0-5.8-2.3-5.8-5.6C7.4 16.6 11 13 16 13z"/>
+    </svg>
+  </button>
+
+
+  <header class="masthead">
+    <div class="page-wrap header-inner">
+      <span aria-hidden="true"></span>
+      <a class="wordmark" href="#top">
+        <span class="wordmark-main">Paws a While</span>
+        <span class="wordmark-sub">All Breed Pet Grooming &middot; South Burlington</span>
+      </a>
+      <span aria-hidden="true"></span>
+    </div>
+  </header>
+
+  <div class="scrim" id="nav-scrim" aria-hidden="true"></div>
+  <nav class="drawer" id="nav-list" aria-label="Main navigation" aria-hidden="true">
+    <div class="drawer-head">
+      <button class="drawer-close" id="nav-close" type="button">Close</button>
+    </div>
+    <a href="#top">Home</a>
+    <a href="#services">Services</a>
+    <a href="#about">About Irene</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#book">Book</a>
+    <p class="drawer-foot">Paws a While<br>All Breed Pet Grooming, South Burlington<br>(289) 339-3688</p>
+  </nav>
+
+  <main>
+    <section class="hero" id="top">
+      <div class="page-wrap hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Complete pampering for your furry friend from head to tail</p>
+          <h1>Paws a While</h1>
+          <p class="hero-sub">All Breed Pet Grooming &middot; South Burlington</p>
+          <p class="lede">One-on-one professional grooming with no cages — just calm, individual attention. Shampoo, combing, scissoring, a relaxing massage, and every finishing touch.</p>
+          <div class="hero-actions">
+            <a class="action" href="tel:+12893393688">Call Irene, (289) 339-3688 <span aria-hidden="true">&rarr;</span></a>
+            <a class="action quiet" href="#services">See the services <span aria-hidden="true">&rarr;</span></a>
+          </div>
+          <p class="hero-meta">One pet at a time &nbsp;&middot;&nbsp; No cages &nbsp;&middot;&nbsp; By appointment</p>
+        </div>
+
+        <div class="hero-media">
+          <p class="neon-sign">Hello &hearts; gorgeous</p>
+          <figure class="hero-photo">
+            <img src="images/real/poodles-hero.jpg" alt="Irene's three white standard poodles sitting on blue chairs in the salon" width="1170" height="1450">
+            <figcaption>Irene's three white standard show poodles, in the salon</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="services" id="services">
+      <div class="page-wrap services-grid">
+        <div class="section-intro">
+          <p class="eyebrow">The menu</p>
+          <h2>Head-to-tail pampering</h2>
+          <p>One-on-one professional grooming, no cages. Tailored care for every breed, coat and size.</p>
+        </div>
+        <ol class="service-list">
+          <li><h3 data-n="01">Full Groom &amp; Styling</h3><p>Shampoo, thorough combing, scissoring, blow dry and a haircut styled to your breed or exactly the way you like it.</p></li>
+          <li><h3 data-n="02">Medicated &amp; Flea Baths</h3><p>Targeted medicated and flea bath treatments, followed by a gentle conditioning rinse and a soft fluff dry.</p></li>
+          <li><h3 data-n="03">Nails &amp; Paws</h3><p>Nail clipping and filing, paw pad care and neat fur trimming — done slowly and calmly, with no cages in sight.</p></li>
+          <li><h3 data-n="04">Teeth &amp; Massage</h3><p>Teeth brushing and scaling, plus a gentle massage to ease tension and make the visit something to look forward to.</p></li>
+          <li><h3 data-n="05">Ears &amp; Finishing</h3><p>Ear cleaning and plucking, finished with a bandana or bow. Every pet leaves looking and feeling gorgeous.</p></li>
+          <li><h3 data-n="06">Gland Care</h3><p>Gland care is available on request — handled gently, and only when your pet needs it.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="about" id="about">
+      <div class="page-wrap">
+        <div class="about-grid">
+          <div>
+            <p class="eyebrow">About Irene</p>
+            <h2>Gentle care,<br>no cages.</h2>
+          </div>
+          <div class="about-copy">
+            <p>At Paws a While in South Burlington, every pet is treated like family. Irene provides one-on-one professional grooming with no cages and no rush, so your companion never feels overwhelmed.</p>
+            <ul class="perks">
+              <li>One-on-one grooming</li>
+              <li>No cages, ever</li>
+              <li>All breeds &amp; sizes</li>
+              <li>Head-to-tail care</li>
+            </ul>
+          </div>
+        </div>
+        <blockquote class="pull-quote">
+          <p>&ldquo;Complete pampering for your furry friend from head to tail — one-on-one, no cages, and styled just the way you like.&rdquo;</p>
+          <cite>&mdash; Irene, Owner &amp; Groomer</cite>
+        </blockquote>
+      </div>
+    </section>
+
+    <section class="gallery" id="gallery">
+      <div class="page-wrap">
+        <div class="section-intro">
+          <p class="eyebrow">Fresh from the salon</p>
+          <h2>Happy clients</h2>
+          <p>Real dogs — and cats — groomed right here at Paws a While in South Burlington.</p>
+        </div>
+        <div class="gallery-grid">
+          <figure><img src="images/real/wolfhound.jpg" alt="A woman smiling behind a freshly groomed Irish Wolfhound in the salon" loading="lazy" width="1200" height="1600"></figure>
+          <figure><img src="images/real/poodle-red-bow.jpg" alt="A white standard poodle with a red bow, standing on the grooming table" loading="lazy" width="1200" height="1600"></figure>
+          <figure><img src="images/real/poodle-closeup.jpg" alt="Close-up of a white standard poodle resting on the grooming table" loading="lazy" width="1200" height="1600"></figure>
+          <figure><img src="images/real/white-poodle-door.jpg" alt="A white standard poodle lying by the door after her groom" loading="lazy" width="1200" height="1600"></figure>
+          <figure><img src="images/real/poodles-spiderman.jpg" alt="Two white standard poodles, one dressed in a Spider-Man costume" loading="lazy" width="1200" height="1600"></figure>
+          <figure><img src="images/real/poodles-birthday.jpg" alt="Two white standard poodles wearing birthday hats on a couch" loading="lazy" width="1200" height="1600"></figure>
+          <figure><img src="images/real/poodles-track-1.jpg" alt="Two white standard poodles posing on a running track" loading="lazy" width="1200" height="1600"></figure>
+          <figure><img src="images/real/poodles-track-2.jpg" alt="Two white standard poodles on a running track" loading="lazy" width="1200" height="1600"></figure>
+          <figure><img src="images/real/poodle-track-solo.jpg" alt="A white standard poodle with a Halloween bandana on a running track" loading="lazy" width="1200" height="1600"></figure>
+          <figure><img src="images/real/black-poodle.jpg" alt="A freshly groomed black poodle wearing an orange bandana" loading="lazy" width="1200" height="1600"></figure>
+          <figure><img src="images/real/dog-table-before.jpg" alt="A small white dog on the grooming table, before her groom" loading="lazy" width="1200" height="1600"></figure>
+          <figure><img src="images/real/dog-table-after.jpg" alt="The same small white dog after her groom, wearing a bee bow tie" loading="lazy" width="1200" height="1600"></figure>
+          <figure><img src="images/real/doodle-table.jpg" alt="A cream doodle sitting on the grooming table" loading="lazy" width="1200" height="1600"></figure>
+          <figure><img src="images/real/doodle-table-2.jpg" alt="A white doodle lying on the grooming table" loading="lazy" width="1200" height="1600"></figure>
+          <figure><img src="images/real/doodle-grey.jpg" alt="A grey and white doodle standing on the grooming table" loading="lazy" width="1200" height="1600"></figure>
+          <figure><img src="images/real/doodle-autumn.jpg" alt="A cream doodle wearing an autumn-leaf bandana" loading="lazy" width="1200" height="1600"></figure>
+          <figure><img src="images/real/terrier-bandana.jpg" alt="A cream terrier-type dog wearing a green bandana" loading="lazy" width="1200" height="1600"></figure>
+          <figure><img src="images/real/bernedoodle-puppy.jpg" alt="A Bernedoodle puppy with a yellow bandana on the grooming table" loading="lazy" width="1200" height="1600"></figure>
+          <figure><img src="images/real/puppy-tricolor.jpg" alt="A tricolour puppy resting on a couch" loading="lazy" width="1170" height="2532"></figure>
+          <figure><img src="images/real/golden-puppy-table.jpg" alt="A golden retriever puppy sitting on the grooming table" loading="lazy" width="1200" height="1600"></figure>
+          <figure><img src="images/real/golden-puppy-green.jpg" alt="A golden retriever puppy wearing a green bandana on the grooming table" loading="lazy" width="1200" height="1600"></figure>
+          <figure><img src="images/real/goldens.jpg" alt="A golden retriever and her puppy in the salon" loading="lazy" width="1200" height="1600"></figure>
+          <figure><img src="images/real/dog-armchair.jpg" alt="A small cream dog with a pink bandana, sitting on an armchair" loading="lazy" width="1200" height="1600"></figure>
+          <figure><img src="images/real/cat-tortoiseshell.jpg" alt="A tortoiseshell cat resting on a chair" loading="lazy" width="1200" height="1600"></figure>
+          <figure><img src="images/real/cat-fluffy.jpg" alt="A fluffy white and brown cat on the grooming table" loading="lazy" width="1200" height="1600"></figure>
+          <figure><img src="images/real/cat-fluffy-close.jpg" alt="Close-up of the fluffy white and brown cat on the grooming table" loading="lazy" width="1200" height="1600"></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="book">
+      <div class="page-wrap contact-grid">
+        <div class="contact-info">
+          <p class="eyebrow">Book</p>
+          <h2>Ready for a salon day?</h2>
+          <p>South Burlington pet grooming by appointment. Call Irene directly or send a quick message with your pet's breed and preferred day.</p>
+          <div class="contact-lines">
+            <a href="tel:+12893393688"><span>Call or text Irene</span><strong>(289) 339-3688</strong></a>
+            <a href="mailto:ifedak@cogeco.ca"><span>Email</span><strong>ifedak@cogeco.ca</strong></a>
+          </div>
+        </div>
+
+        <form id="request-form" class="request-form" novalidate>
+          <p class="form-title">Request an appointment</p>
+          <div class="field">
+            <label for="r-name">Your name</label>
+            <input type="text" id="r-name" name="name" placeholder="Your name" autocomplete="name" required>
+          </div>
+          <div class="field">
+            <label for="r-phone">Phone number</label>
+            <input type="tel" id="r-phone" name="phone" placeholder="(555) 000-0000" autocomplete="tel" required>
+          </div>
+          <div class="field">
+            <label for="r-pet">Pet's name &amp; breed</label>
+            <input type="text" id="r-pet" name="pet" placeholder="e.g. Biscuit, Labradoodle" required>
+          </div>
+          <div class="field">
+            <label for="r-service">Service needed</label>
+            <select id="r-service" name="service" required>
+              <option value="">Choose a service</option>
+              <option>Full Groom &amp; Styling</option>
+              <option>Medicated / Flea Bath</option>
+              <option>Nails &amp; Paws</option>
+              <option>Teeth &amp; Massage</option>
+              <option>Ears &amp; Finishing</option>
+              <option>Gland Care (on request)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="r-note">Preferred day or anything else</label>
+            <textarea id="r-note" name="note" rows="3" placeholder="Preferred day, coat condition, behaviour…"></textarea>
+          </div>
+          <div class="form-actions">
+            <button class="action" type="submit">Text the request <span aria-hidden="true">&rarr;</span></button>
+            <button class="action" type="button" id="email-btn">Email instead <span aria-hidden="true">&rarr;</span></button>
+          </div>
+          <p class="form-note">Either button opens your text or email app with the request already written out — just hit send.</p>
+          <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="page-wrap">
+      <p><strong>Paws a While</strong> — All Breed Pet Grooming, South Burlington</p>
+      <p>Call Irene: <a href="tel:+12893393688">(289) 339-3688</a> &nbsp;&middot;&nbsp; <a href="mailto:ifedak@cogeco.ca">ifedak@cogeco.ca</a> &nbsp;&middot;&nbsp; <a href="#" id="preview-reopen">Preview note</a></p>
+    </div>
+  </footer>
+
+
+  <div class="preview-overlay" id="preview-overlay" hidden>
+    <div class="preview-dialog" role="dialog" aria-modal="true" aria-labelledby="preview-title" aria-describedby="preview-text">
+      <p class="preview-kicker">Sample / Demo</p>
+      <h2 id="preview-title">This is a preview</h2>
+      <p id="preview-text">This is a draft of your Paws a While site for you to look over. The wording, prices and service list are samples and can all be changed before it goes live. The text and email buttons open a message with the booking request already written out &mdash; nothing is sent automatically. Please have a read and tell me what you'd like adjusted.</p>
+      <button class="action" id="preview-close" type="button">Got it &mdash; continue to the site</button>
+    </div>
+  </div>
+
+  <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Photo viewer">
+    <span class="lb-count" id="lb-count"></span>
+    <button type="button" class="lb-close" id="lb-close" aria-label="Close">×</button>
+    <button type="button" class="lb-nav lb-prev" id="lb-prev" aria-label="Previous photo">‹</button>
+    <figure class="lb-figure">
+      <img id="lb-img" src="" alt="">
+      <figcaption id="lb-cap"></figcaption>
+    </figure>
+    <button type="button" class="lb-nav lb-next" id="lb-next" aria-label="Next photo">›</button>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      (function () {
+        var overlay = document.getElementById('preview-overlay');
+        var closeBtn = document.getElementById('preview-close');
+        var reopen = document.getElementById('preview-reopen');
+        if (!overlay || !closeBtn) return;
+        var lastFocus = null;
+        function open() {
+          lastFocus = document.activeElement;
+          overlay.hidden = false;
+          closeBtn.focus();
+        }
+        function close() {
+          overlay.hidden = true;
+          try { sessionStorage.setItem('paws-preview-seen', '1'); } catch (e) {}
+          if (lastFocus && lastFocus.focus) lastFocus.focus();
+        }
+        var seen = false;
+        try { seen = sessionStorage.getItem('paws-preview-seen') === '1'; } catch (e) {}
+        if (!seen) open();
+        closeBtn.addEventListener('click', close);
+        overlay.addEventListener('click', function (e) { if (e.target === overlay) close(); });
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape' && !overlay.hidden) close();
+        });
+        if (reopen) reopen.addEventListener('click', function (e) { e.preventDefault(); open(); });
+      })();
+
+      var toggle = document.getElementById('menu-toggle');
+      var list = document.getElementById('nav-list');
+      var scrim = document.getElementById('nav-scrim');
+      var closeBtn = document.getElementById('nav-close');
+      if (toggle && list && scrim) {
+        var pulseTimer;
+        function pulse() {
+          toggle.classList.remove('pulse');
+          void toggle.offsetWidth;
+          toggle.classList.add('pulse');
+          clearTimeout(pulseTimer);
+          pulseTimer = setTimeout(function () { toggle.classList.remove('pulse'); }, 400);
+        }
+        function setMenu(open) {
+          list.classList.toggle('open', open);
+          scrim.classList.toggle('open', open);
+          toggle.classList.toggle('is-open', open);
+          document.body.classList.toggle('menu-open', open);
+          toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+          toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+          list.setAttribute('aria-hidden', open ? 'false' : 'true');
+          if (open) pulse();
+        }
+        function closeMenu() { setMenu(false); }
+        toggle.addEventListener('click', function () { setMenu(!list.classList.contains('open')); });
+        if (closeBtn) closeBtn.addEventListener('click', closeMenu);
+        scrim.addEventListener('click', closeMenu);
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape' && list.classList.contains('open')) closeMenu();
+        });
+        list.addEventListener('click', function (e) {
+          if (e.target.tagName === 'A') closeMenu();
+        });
+      }
+
+      (function () {
+        var grid = document.querySelector('.gallery-grid');
+        if (!grid) return;
+        var thumbs = Array.prototype.slice.call(grid.querySelectorAll('img'));
+        var box = document.getElementById('lightbox');
+        var lbImg = document.getElementById('lb-img');
+        var lbCap = document.getElementById('lb-cap');
+        var lbCount = document.getElementById('lb-count');
+        var lbClose = document.getElementById('lb-close');
+        var lbPrev = document.getElementById('lb-prev');
+        var lbNext = document.getElementById('lb-next');
+        if (!box || !thumbs.length || !lbImg) return;
+        var index = 0;
+        var lastFocus = null;
+        function show(i) {
+          index = (i + thumbs.length) % thumbs.length;
+          lbImg.src = thumbs[index].getAttribute('src');
+          lbImg.alt = thumbs[index].alt || '';
+          lbCap.textContent = thumbs[index].alt || '';
+          lbCount.textContent = (index + 1) + ' / ' + thumbs.length;
+        }
+        function open(i) {
+          lastFocus = document.activeElement;
+          show(i);
+          box.hidden = false;
+          document.body.style.overflow = 'hidden';
+          lbClose.focus();
+        }
+        function close() {
+          box.hidden = true;
+          document.body.style.overflow = '';
+          if (lastFocus && lastFocus.focus) lastFocus.focus();
+        }
+        function next() { show(index + 1); }
+        function prev() { show(index - 1); }
+        thumbs.forEach(function (thumb, i) {
+          thumb.addEventListener('click', function () { open(i); });
+        });
+        lbClose.addEventListener('click', close);
+        lbNext.addEventListener('click', next);
+        lbPrev.addEventListener('click', prev);
+        box.addEventListener('click', function (e) { if (e.target === box) close(); });
+        document.addEventListener('keydown', function (e) {
+          if (box.hidden) return;
+          if (e.key === 'Escape') close();
+          else if (e.key === 'ArrowRight') next();
+          else if (e.key === 'ArrowLeft') prev();
+        });
+        var startX = null;
+        box.addEventListener('touchstart', function (e) {
+          startX = e.changedTouches[0].clientX;
+        }, { passive: true });
+        box.addEventListener('touchend', function (e) {
+          if (startX === null) return;
+          var dx = e.changedTouches[0].clientX - startX;
+          if (Math.abs(dx) > 40) { if (dx < 0) next(); else prev(); }
+          startX = null;
+        }, { passive: true });
+      })();
+
+      var form = document.getElementById('request-form');
+      if (!form) return;
+      var status = document.getElementById('form-status');
+      var required = ['r-name', 'r-phone', 'r-pet', 'r-service'];
+
+      function validate() {
+        var bad = null;
+        required.forEach(function (id) {
+          var el = document.getElementById(id);
+          var empty = !el || !el.value.trim();
+          if (el) el.setAttribute('aria-invalid', empty ? 'true' : 'false');
+          if (empty && !bad) bad = el;
+        });
+        if (bad) {
+          status.textContent = 'Please fill in your name, phone, pet and service.';
+          status.className = 'form-status err';
+          bad.focus();
+          return false;
+        }
+        return true;
+      }
+
+      function requestBody() {
+        var v = function (id) { return document.getElementById(id).value.trim(); };
+        return [
+          'Hi Irene - appointment request from Paws a While:',
+          '',
+          'Name: ' + v('r-name'),
+          'Phone: ' + v('r-phone'),
+          'Pet: ' + v('r-pet'),
+          'Service: ' + v('r-service'),
+          'Preferred day / notes: ' + (v('r-note') || 'not specified')
+        ].join('\n');
+      }
+
+      function send(kind) {
+        if (!validate()) return;
+        var body = requestBody();
+        if (kind === 'email') {
+          var pet = document.getElementById('r-pet').value.trim();
+          var subject = 'Appointment request - ' + pet + ' - Paws a While';
+          window.location.href = 'mailto:ifedak@cogeco.ca?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+          status.textContent = 'Your email app is opening with the request ready to send.';
+        } else {
+          window.location.href = 'sms:+12893393688?body=' + encodeURIComponent(body);
+          status.textContent = 'Your text app is opening with the request ready to send.';
+        }
+        status.className = 'form-status ok';
+      }
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        send('sms');
+      });
+
+      var emailBtn = document.getElementById('email-btn');
+      if (emailBtn) emailBtn.addEventListener('click', function () { send('email'); });
+    })();
+  </script>
+</body>
+</html>
